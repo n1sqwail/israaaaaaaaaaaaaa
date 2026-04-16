@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى وتين قلبي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --bg-light-pink: #ffe4e1; 
+            --watin-pink: #ff69b4;     
+            --dark-rose: #c71585;      
+            --text-color: #4a0e2e;     
+        }
+        
+        body { 
+            margin: 0; padding: 0; 
+            background-color: var(--bg-light-pink); 
+            height: 100vh; display: flex; justify-content: center; align-items: center; 
+            overflow: hidden; font-family: 'Tajawal', sans-serif;
+            position: relative;
+        }
+
+        /* زهرة الوتين (الخلفية) */
+        .flower-bg {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px; height: 600px;
+            z-index: 1;
+            opacity: 0.9;
+            animation: flowerRotate 25s linear infinite;
+        }
+
+        @keyframes flowerRotate { 
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .petal {
+            position: absolute;
+            top: 50%; left: 50%;
+            background: var(--watin-pink);
+            border-radius: 50% 50% 15% 15%; 
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+            animation: petalOpen 3.5s ease-in-out infinite alternate;
+            transform-origin: bottom center;
+        }
+
+        .petal:nth-child(1) { transform: translate(-50%, -100%) rotate(0deg); }
+        .petal:nth-child(2) { transform: translate(-50%, -100%) rotate(30deg); }
+        .petal:nth-child(3) { transform: translate(-50%, -100%) rotate(60deg); }
+        .petal:nth-child(4) { transform: translate(-50%, -100%) rotate(90deg); }
+        .petal:nth-child(5) { transform: translate(-50%, -100%) rotate(120deg); }
+        .petal:nth-child(6) { transform: translate(-50%, -100%) rotate(150deg); }
+        .petal:nth-child(7) { transform: translate(-50%, -100%) rotate(180deg); }
+        .petal:nth-child(8) { transform: translate(-50%, -100%) rotate(210deg); }
+        .petal:nth-child(9) { transform: translate(-50%, -100%) rotate(240deg); }
+        .petal:nth-child(10) { transform: translate(-50%, -100%) rotate(270deg); }
+        .petal:nth-child(11) { transform: translate(-50%, -100%) rotate(300deg); }
+        .petal:nth-child(12) { transform: translate(-50%, -100%) rotate(330deg); }
+
+        @keyframes petalOpen {
+            0% { width: 45px; height: 70px; opacity: 0.8; }
+            100% { width: 70px; height: 120px; opacity: 1; box-shadow: 0 0 40px rgba(255, 105, 180, 0.9); }
+        }
+
+        .flower-center {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px; height: 50px;
+            background: radial-gradient(circle, #ffdb58, #ff8c00);
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(255, 219, 88, 1);
+            z-index: 2;
+        }
+
+        .game-container {
+            background: rgba(255, 255, 255, 0.78); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px; border-radius: 45px; width: 92%; max-width: 480px;
+            border: 3.5px solid var(--dark-rose); 
+            box-shadow: 0 20px 50px rgba(199, 21, 133, 0.3);
+            text-align: center; position: relative; z-index: 10;
+        }
+
+        #question { 
+            font-size: 22px; color: var(--text-color); min-height: 110px; 
+            margin-bottom: 30px; font-weight: 700; line-height: 1.8; 
+        }
+
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+        .btn {
+            background: white; border: 2.5px solid var(--dark-rose); color: var(--dark-rose);
+            padding: 16px 12px; font-size: 15.5px; border-radius: 25px; cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-weight: bold; font-family: 'Tajawal', sans-serif;
+        }
+
+        .btn:hover { background: var(--dark-rose); color: white; transform: scale(1.05); }
+        
+        .shake { animation: shakeAnim 0.4s; }
+        @keyframes shakeAnim { 0%, 100% {transform:translateX(0);} 25% {transform:translateX(-10px);} 75% {transform:translateX(10px);} }
+
+        .spy-msg { font-weight: bold; color: #d00; margin-bottom: 15px; height: 25px; display: block; }
+        
+        .love-letter { font-family: 'Amiri', serif; font-size: 21px; line-height: 1.9; color: var(--dark-rose); white-space: pre-line; }
+    </style>
+</head>
+<body>
+
+    <div class="flower-bg">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="flower-center"></div>
+    </div>
+
+    <div class="game-container" id="game-box">
+        <div id="content">
+            <span id="spy-msg" class="spy-msg"></span>
+            <div id="question">أهلين أهلين يا أم العيال (إسراء)<br>ولا نقول أهلين بـ "عـيـون وائل".. <br>تحبي تلعبي معانا شوية؟ ❤️</div>
+            <div id="options" class="options-grid">
+                <button class="btn" style="grid-column: span 2;" onclick="startGame()">يا خويا نبداو ✨</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    let questions = [];
+    const baseQuestions = [
+        { q: "في فري فاير.. شكون هو الـ Pro اللي تحبي اللعب تاعو؟", opts: ["وائل باينة", "واحد آخر", "أنايا", "الشيخ إبراهيم"], ans: "وائل باينة" },
+        { q: "شكون هو اللي يفتخر بيه نسيبي إبراهيم ديما؟", opts: ["وائل", "محمد", "عثمان", "إسراء"], ans: "وائل" },
+        { q: "لوكان وائل يجيب 'هيد شوت' عالمي.. واش تمديلو؟", opts: ["بوسة", "عشا شباب", "تسمحيلي فالتقلاق", "قاع واش كاين"], ans: "قاع واش كاين" },
+        { q: "شكون هي العزيزة اللي تعتبرها نسبتي فاطمة طرف من كبدتها؟", opts: ["إسراء", "مريم", "أريج", "وائل"], ans: "إسراء" },
+        { q: "خوكِ محمد.. يوافق بلي وائل هو السبع فـ اللعب؟", opts: ["إيه باينة", "ما يعرفش", "يشح فيا", "بلاك"], ans: "إيه باينة" },
+        { q: "وشنو هو اسم 'الوتين' تاع قلب وائل؟", opts: ["إسراء", "نينيس", "كيزا", "نوغان"], ans: "إسراء" },
+        { q: "أحلى وقت عندي كي نكون مع شكون؟", opts: ["وائل والدراري", "صحباتي", "وحدي", "مريم وأريج"], ans: "وائل والدراري" }
+    ];
+
+    function startGame() {
+        questions = [];
+        for(let i=0; i<15; i++) {
+            questions.push(...[...baseQuestions].sort(() => Math.random() - 0.5));
+        }
+        questions = questions.slice(0, 100);
+        render(0);
+    }
+
+    function render(idx) {
+        if (idx >= 100) { finish(); return; }
+        const qElem = document.getElementById("question");
+        const optDiv = document.getElementById("options");
+        const spyMsg = document.getElementById("spy-msg");
+        spyMsg.innerText = "";
+
+        if (idx === 49) {
+            qElem.innerText = "صحيتي يا لالا.. وائل يحب فري فاير كثر منك! 💔";
+            optDiv.innerHTML = `<button class="btn" style="grid-column: span 2;" onclick="render(50)">بصح صح؟</button>`;
+            setTimeout(() => qElem.innerText = "نتمسخر برك يا عيون وائل!! وائل يموت عليك.. نتي هي الـ Booyah تاع حياتو! ❤️", 2500);
+            return;
+        }
+
+        if (idx > 0 && idx % 20 === 0) {
+            showLove(idx); return;
+        }
+
+        const current = questions[idx];
+        qElem.innerText = current.q;
+        optDiv.innerHTML = "";
+        
+        [...current.opts].sort(() => Math.random() - 0.5).forEach(o => {
+            const b = document.createElement("button");
+            b.className = "btn"; b.innerText = o;
+            b.onclick = () => {
+                if (o === current.ans) {
+                    render(idx + 1);
+                } else {
+                    document.getElementById("game-box").classList.add("shake");
+                    setTimeout(() => document.getElementById("game-box").classList.remove("shake"), 400);
+                    spyMsg.innerText = "وائل راهو يسجل فـ التقرعـيج تاعك! 👀";
+                    setTimeout(() => render(Math.max(0, idx - 1)), 800);
+                }
+            };
+            optDiv.appendChild(b);
+        });
+    }
+
+    function showLove(idx) {
+        document.getElementById("question").innerHTML = `<div class="love-letter">يا من سكنتِ القلبَ دونَ إذنِ\nوأصبحتِ نبضي في كلِّ زمنِ\n\nأحبكِ حباً لو يُقاسُ بنظرةٍ\nلأبصرتِ في عينيكِ كلَّ وطني</div>`;
+        document.getElementById("options").innerHTML = `<button class="btn" style="grid-column: span 2;" onclick="render(${idx + 1})">نزيدو نلعبو 🔄</button>`;
+    }
+
+    function finish() {
+        document.getElementById("question").innerText = "🏆 Booyah 🏆\nمبروك يا أم العيال.. كملتي 100 سؤال فور! وائل يحبك بزااااف ❤️";
+        document.getElementById("options").innerHTML = `<button class="btn" style="grid-column: span 2;" onclick="startGame()">نعاودو؟ 🔄</button>`;
+    }
+</script>
+</body>
+</html>
